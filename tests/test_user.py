@@ -1,0 +1,41 @@
+from datetime import datetime
+from lib.user import User
+
+"""
+User constructs with an user_id, first_name, last_name, email, username, password_hash, phone_number, created_at
+"""
+def test_user_constructs():
+    before = datetime.now()
+    user = User(1, "testfirstname", "testlastname", "test@hotmail.co.uk", "testuser", "testpassword", "01234567")
+    assert user.user_id == 1
+    assert user.first_name == "testfirstname"
+    assert user.last_name == "testlastname"
+    assert user.email == "test@hotmail.co.uk"
+    assert user.username == "testuser"
+    assert user.password_hash == "testpassword"
+    assert user.phone_number == "01234567"
+
+    after = datetime.now()
+
+    assert before <= user.created_at <= after #his checks that user.created_at falls between the two instants right before and after the object was created — perfect for non-deterministic datetime.now() behavior
+
+
+"""
+We can format users to strings nicely
+"""
+def test_users_format_nicely():
+    user = User(1, "testfirstname", "testlastname", "test@hotmail.co.uk", "testuser", "testpassword", "01234567")
+    assert str(user) == "User(1, testfirstname, testlastname, test@hotmail.co.uk, testuser, testpassword, 01234567)"
+
+"""
+We can compare two identical users
+And have them be equal
+"""
+def test_users_are_equal():
+    user1 = User(1, 'testfirstname', 'testlastname', 'test@hotmail.co.uk', 'testuser', 'testpassword', '01234567', datetime(2025, 11, 11, 11, 54, 31, 810749))
+    user2 = User(1, 'testfirstname', 'testlastname', 'test@hotmail.co.uk', 'testuser', 'testpassword', '01234567', datetime(2025, 11, 11, 11, 54, 31, 810749))
+    assert user1 == user2
+
+
+
+        
