@@ -24,7 +24,6 @@ CREATE TABLE Properties (
     user_id INTEGER NOT NULL,
     title VARCHAR(255),
     description VARCHAR(255),
-    -- photos (foreign key????),
     price FLOAT,
     address VARCHAR(255),
     city VARCHAR(255),
@@ -61,19 +60,28 @@ INSERT INTO Users (first_name, last_name, email, username, password_hash, phone_
 
 
 INSERT INTO Properties (user_id, title, description, price, address, city, votes, property_type, no_rooms, is_booked) VALUES (2, 'Modern Apartment', 'Stylish apartment in the city center with great skyline views.', 200.0, '45 High Street', 'London', 120, 'Apartment', 2, TRUE);
-
 INSERT INTO Properties (user_id, title, description, price, address, city, votes, property_type, no_rooms, is_booked) VALUES (2, 'Seaside Villa', 'Luxury villa overlooking the sea with private pool and terrace.', 350.0, '8 Ocean Drive', 'London', 85, 'Villa', 5, FALSE);
-
 INSERT INTO Properties (user_id, title, description, price, address, city, votes, property_type, no_rooms, is_booked) VALUES (4, 'Mountain Cabin', 'Rustic wooden cabin with fireplace and hiking trails nearby.', 90.0, '22 Pinewood Trail', 'London', 67, 'Cabin', 2, FALSE);
-
 INSERT INTO Properties (user_id, title, description, price, address, city, votes, property_type, no_rooms, is_booked) VALUES (2, 'Downtown Loft', 'Open-plan loft with industrial design and modern amenities.', 180.0, '10 Brick Lane', 'Manchester', 134, 'Loft', 1, TRUE);
-
 INSERT INTO Properties (user_id, title, description, price, address, city, votes, property_type, no_rooms, is_booked) VALUES (1, 'Country Farmhouse', 'Spacious farmhouse surrounded by fields and fresh air.', 140.0, '5 Meadow Road', 'Manchester', 52, 'Farmhouse', 4, FALSE);
-
 INSERT INTO Properties (user_id, title, description, price, address, city, votes, property_type, no_rooms, is_booked) VALUES (4, 'Studio Flat', 'Compact studio perfect for solo travelers or students.', 75.0, '99 King Street', 'Manchester', 23, 'Studio', 1, FALSE);
-
 INSERT INTO Properties (user_id, title, description, price, address, city, votes, property_type, no_rooms, is_booked) VALUES (3, 'Luxury Penthouse', 'Top-floor penthouse with panoramic city views and private balcony.', 500.0, '120 Skyline Tower', 'London', 210, 'Penthouse', 3, TRUE);
-
 INSERT INTO Properties (user_id, title, description, price, address, city, votes, property_type, no_rooms, is_booked) VALUES (4, 'Riverside Bungalow', 'Peaceful bungalow beside the river, ideal for relaxing weekends.', 160.0, '3 Willow Bank', 'London', 39, 'Bungalow', 2, FALSE);
 
 
+INSERT INTO Photos (property_id, url) VALUES (1, 'https://images.pexels.com/photos/106399/pexels-photo-106399.jpeg');
+INSERT INTO Photos (property_id, url) VALUES (1, 'https://images.pexels.com/photos/186077/pexels-photo-186077.jpeg');
+INSERT INTO Photos (property_id, url) VALUES (2, 'https://images.pexels.com/photos/280229/pexels-photo-280229.jpeg');
+INSERT INTO Photos (property_id, url) VALUES (2, 'https://images.pexels.com/photos/2635038/pexels-photo-2635038.jpeg');
+INSERT INTO Photos (property_id, url) VALUES (3, 'https://images.pexels.com/photos/206172/pexels-photo-206172.jpeg');
+INSERT INTO Photos (property_id, url) VALUES (3, 'https://images.pexels.com/photos/2724749/pexels-photo-2724749.jpeg');
+INSERT INTO Photos (property_id, url) VALUES (4, 'https://images.pexels.com/photos/323775/pexels-photo-323775.jpeg');
+INSERT INTO Photos (property_id, url) VALUES (4, 'https://images.pexels.com/photos/323772/pexels-photo-323772.jpeg');
+INSERT INTO Photos (property_id, url) VALUES (5, 'https://images.pexels.com/photos/1457842/pexels-photo-1457842.jpeg');
+INSERT INTO Photos (property_id, url) VALUES (5, 'https://images.pexels.com/photos/3315286/pexels-photo-3315286.jpeg');
+INSERT INTO Photos (property_id, url) VALUES (6, 'https://images.pexels.com/photos/3615182/pexels-photo-3615182.jpeg');
+INSERT INTO Photos (property_id, url) VALUES (6, 'https://images.pexels.com/photos/5472597/pexels-photo-5472597.jpeg');
+INSERT INTO Photos (property_id, url) VALUES (7, 'https://images.pexels.com/photos/6758776/pexels-photo-6758776.jpeg');
+INSERT INTO Photos (property_id, url) VALUES (7, 'https://images.pexels.com/photos/3288104/pexels-photo-3288104.png');
+INSERT INTO Photos (property_id, url) VALUES (8, 'https://images.pexels.com/photos/2416933/pexels-photo-2416933.jpeg');
+INSERT INTO Photos (property_id, url) VALUES (8, 'https://images.pexels.com/photos/6782437/pexels-photo-6782437.jpeg');
