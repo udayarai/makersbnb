@@ -14,7 +14,7 @@ app = Flask(__name__)
 @app.route('/', methods=['GET'])
 def get_index():
     # Creating a DB connection
-    connection = DatabaseConnection()
+    connection = get_flask_database_connection(app)
     connection.connect()
     
     # Creating a repo instance
@@ -22,7 +22,7 @@ def get_index():
     
     # Calling repository methods
     all_properties = repo.all()
-    popular_properties = repo.get_all_by_popularity()
+    popular_properties = repo.all_from_most_popular_to_least()
     london_properties = repo.get_by_location("London")
     manchester_properties = repo.get_by_location("Manchester")
     # Passing into the template

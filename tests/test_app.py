@@ -64,7 +64,7 @@ def test_get_all_by_popularity(db_connection):
     db_connection.seed('seeds/web_data.sql')
     repo = PropertyRepo(db_connection)
 
-    popular_props = repo.get_all_by_popularity()
+    popular_props = repo.all_from_most_popular_to_least()
 
     
     assert len(popular_props) == 8  
