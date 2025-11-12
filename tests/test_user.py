@@ -32,8 +32,8 @@ We can compare two identical users
 And have them be equal
 """
 def test_users_are_equal():
-    user1 = User(1, 'testfirstname', 'testlastname', 'test@hotmail.co.uk', 'testuser', 'testpassword', '01234567', datetime(2025, 11, 11, 11, 54, 31, 810749))
-    user2 = User(1, 'testfirstname', 'testlastname', 'test@hotmail.co.uk', 'testuser', 'testpassword', '01234567', datetime(2025, 11, 11, 11, 54, 31, 810749))
+    user1 = User(1, 'testfirstname', 'testlastname', 'test@hotmail.co.uk', 'testuser', 'testpassword', '01234567')
+    user2 = User(1, 'testfirstname', 'testlastname', 'test@hotmail.co.uk', 'testuser', 'testpassword', '01234567')
     assert user1 == user2
 
 
