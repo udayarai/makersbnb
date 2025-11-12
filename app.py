@@ -15,6 +15,11 @@ app = Flask(__name__)
 def get_index():
     return render_template('index.html')
 
+@app.route('/property/1', methods=['GET'])
+def property_page():
+    return render_template('property.html')
+
+
 # These lines start the server if you run this file directly
 # They also start the server configured to use the test database
 # if started in test mode.

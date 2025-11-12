@@ -19,6 +19,11 @@ body {
     z-index: 100;
 }
 
+.link {
+    text-decoration: none;
+    cursor: pointer;
+}
+
 .logo {
     font-size: 28px;
     font-weight: 700;
