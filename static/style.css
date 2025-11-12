@@ -1,3 +1,142 @@
 body {
     font-size: 18px;
+    margin: 0;
+    padding: 0;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    background-color: #f5f5f5;
 }
+
+/* Header */
+.main-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 40px;
+    background-color: #fff;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    font-size: 28px;
+    font-weight: 700;
+    color: #e63946;
+    font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', sans-serif;
+    letter-spacing: -0.5px;
+}
+
+.login {
+    font-size: 16px;
+    color: #fff;
+    background-color: #e63946;
+    cursor: pointer;
+    padding: 8px 20px;
+    border: 1px solid #ddd;
+    border-radius: 20px;
+    transition: all 0.2s ease;
+}
+
+.login:hover {
+    background-color: #f8f8f8;
+    border-color: #e63946;
+    color: #e63946;
+}
+
+/* Horizontal gallery grid */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 20px;
+  padding: 16px;
+  box-sizing: border-box;
+}
+
+.responsive {
+  width: 100%;
+  text-decoration: none;
+  color: inherit;
+  display: block;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.responsive:hover {
+  transform: translateY(-2px);
+}
+
+.gallery {
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #fff;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.08);
+  transition: box-shadow 0.2s ease;
+}
+
+.gallery:hover {
+  box-shadow: 0 4px 8px rgba(0,0,0,0.12);
+}
+
+.gallery img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.gallery-title {
+  margin: 12px 0 4px 0;
+  padding: 0;
+  font-size: 16px;
+  font-weight: 600;
+  color: #222;
+  line-height: 1.3;
+}
+
+.gallery-desc {
+  margin: 0 0 8px 0;
+  padding: 0;
+  font-size: 14px;
+  color: #666;
+  line-height: 1.4;
+}
+
+/* Section styling */
+.most-popular {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 40px 16px 0 16px;
+}
+
+.most-popular h2 {
+  margin: 20px 0 16px 16px;
+  font-size: 24px;
+  color: #222;
+}
+
+.london-homes {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 40px 16px 0 16px;
+}
+
+.london-homes h2 {
+  margin: 20px 0 16px 16px;
+  font-size: 24px;
+  color: #222;
+}
+
+.manchester-homes {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 40px 16px 0 16px;
+  margin-bottom: 40px;
+}
+
+.manchester-homes h2 {
+  margin: 20px 0 16px 16px;
+  font-size: 24px;
+  color: #222;
+}
+  
