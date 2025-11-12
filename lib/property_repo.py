@@ -5,7 +5,7 @@ class PropertyRepo:
         self._connection = connection
 
     def all(self):
-        #Join Photos on property_id
+        #Joining Photos on property_id
         rows = self._connection.execute('''SELECT Properties.*, Photos.url FROM Properties LEFT JOIN Photos ON Properties.property_id = Photos.property_id ORDER BY Properties.property_id''')
         properties_dict = {} #key = property_id, value = Property instance
         for row in rows:

@@ -1,7 +1,7 @@
 import os
 from flask import Flask, request, render_template
 from lib.database_connection import get_flask_database_connection
-
+from lib.property_repo import *
 # Create a new Flask app
 app = Flask(__name__)
 
@@ -13,7 +13,27 @@ app = Flask(__name__)
 #   ; open http://localhost:5001/index
 @app.route('/', methods=['GET'])
 def get_index():
-    return render_template('index.html')
+    # Creating a DB connection
+    connection = DatabaseConnection()
+    connection.connect()
+    
+    # Creating a repo instance
+    repo = PropertyRepo(connection)
+    
+    # Calling repository methods
+    all_properties = repo.all()
+    popular_properties = repo.get_all_by_popularity()
+    london_properties = repo.get_by_location("London")
+    manchester_properties = repo.get_by_location("Manchester")
+    # Passing into the template
+    return render_template(
+        'index.html',
+        all_properties=all_properties,
+        popular_properties=popular_properties,
+        london_properties=london_properties,
+        manchester_properties = manchester_properties
+    )
+    
 
 @app.route('/property/1', methods=['GET'])
 def property_page():
