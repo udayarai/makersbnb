@@ -11,15 +11,22 @@ class User:
         self.phone_number = phone_number
         self.created_at = created_at or datetime.now()
 
-
     def __repr__(self):
         return f"User({self.user_id}, {self.first_name}, {self.last_name}, {self.email}, {self.username}, {self.password_hash}, {self.phone_number})"
 
     def __eq__(self, other):
-        print(self.__dict__)
-        print(other.__dict__)
-        return self.__dict__ == other.__dict__
-    
+        if not isinstance(other, User):
+            return False
+        return (
+            self.user_id == other.user_id and
+            self.first_name == other.first_name and
+            self.last_name == other.last_name and
+            self.email == other.email and
+            self.username == other.username and
+            self.password_hash == other.password_hash and
+            self.phone_number == other.phone_number
+        )
+
 
 
     
