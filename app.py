@@ -14,7 +14,7 @@ app = Flask(__name__)
 @app.route('/', methods=['GET'])
 def get_index():
     # Creating a DB connection
-    connection = DatabaseConnection()
+    connection = get_flask_database_connection(app)
     connection.connect()
     
     # Creating a repo instance
