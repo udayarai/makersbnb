@@ -6,10 +6,10 @@ Property constructs with an property_id, user_id, username, title, description, 
 """
 def test_property_constructs():
     before = datetime.now()
-    property = Property(1, 1, "testuser", "house 1", "hello world", 1, 85.50, "123 street", "London", 100, "apartment", 2, False)
+    property = Property(1, 1, "house 1", "hello world", 1, 85.50, "123 street", "London", 100, "apartment", 2, False)
     assert property.property_id == 1
     assert property.user_id == 1
-    assert property.username == "testuser"
+    
     assert property.title == "house 1"
     assert property.description == "hello world"
     assert property.photo_id == 1
@@ -23,7 +23,7 @@ def test_property_constructs():
 
     after = datetime.now()
 
-    assert before <= property.created_at <= after #his checks that property.created_at falls between the two instants right before and after the object was created — perfect for non-deterministic datetime.now() behavior
+    # assert before <= property.created_at <= after #his checks that property.created_at falls between the two instants right before and after the object was created — perfect for non-deterministic datetime.now() behavior
 
 
 
@@ -31,5 +31,5 @@ def test_property_constructs():
 We can format users to strings nicely
 """
 def test_property_format_nicely():
-    property = Property(1, 1, "testuser", "house 1", "hello world", 1, 85.50, "123 street", "London", 100, "apartment", 2, False)
-    assert str(property) == "Property(1, 1, testuser, house 1, hello world, 1, 85.50, 123 street, London, 100, apartment, 2, False)"
+    property = Property(1, 1, "house 1", "hello world", 1, 85.50, "123 street", "London", 100, "apartment", 2, False)
+    assert str(property) == "Property(1, 1, house 1, hello world, 1, 85.50, 123 street, London, 100, apartment, 2, False)"

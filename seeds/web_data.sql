@@ -24,7 +24,7 @@ CREATE TABLE Properties (
     user_id INTEGER NOT NULL,
     title VARCHAR(255),
     description VARCHAR(255),
-    price FLOAT,
+    price DOUBLE PRECISION,
     address VARCHAR(255),
     city VARCHAR(255),
     votes INTEGER DEFAULT 0,
@@ -42,7 +42,7 @@ CREATE SEQUENCE IF NOT EXISTS photos_id_seq;
 CREATE TABLE Photos (
     photo_id SERIAL PRIMARY KEY,
     property_id INTEGER NOT NULL,
-    url VARCHAR(255),
+    url VARCHAR(255) NOT NULL,
     CONSTRAINT fk_property
         FOREIGN KEY (property_id)
         REFERENCES Properties(property_id)
