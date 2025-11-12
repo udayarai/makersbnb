@@ -17,26 +17,26 @@
 
         <section class="property">
             <div class="property-container">
-                <h1 class="property-title">Cozy apartment</h1>
+                <h1 class="property-title">{{property.title}}</h1>
                 
                 <div class="property-images">
                     <div class="main-image">
-                        <img src="img_5terre.jpg" alt="Main property view">
+                        <img src="{{property.photo_urls[0]}}" alt="Main property view">
                     </div>
                     <div class="secondary-image">
-                        <img src="img_5terre.jpg" alt="Secondary property view">
+                        <img src="{{property.photo_urls[1]}}" alt="Secondary property view">
                     </div>
                 </div>
                 
                 <div class="property-details">
-                    <h3 class="property-location">London</h3>
-                    <p class="property-rooms">2 bedroom apartment</p>
-                    <p class="property-price">£120 per night</p>
+                    <h3 class="property-location">{{property.location}}</h3>
+                    <p class="property-rooms">{{property.no_rooms}} bedroom apartment</p>
+                    <p class="property-price">£{{property.price}}0 per night</p>
                 </div>
 
                 <div class="property-description-section">
                     <h3>Description</h3>
-                    <p>Add the property description here...</p>
+                    <p>{{property.description}}</p>
                 </div>
             </div>
         </section>

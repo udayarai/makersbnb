@@ -35,9 +35,15 @@ def get_index():
     )
     
 
-@app.route('/property/1', methods=['GET'])
-def property_page():
-    return render_template('property.html')
+@app.route('/property/<id>', methods=['GET'])
+def property_page(id):
+    connection = get_flask_database_connection(app)
+    connection.connect()
+    
+    repo = PropertyRepo(connection)
+
+    property = repo.get_by_property_id(id)
+    return render_template('property.html', property=property)
 
 
 # These lines start the server if you run this file directly
