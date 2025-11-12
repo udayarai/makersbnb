@@ -30,3 +30,27 @@ def test_get_single_user(db_connection):
 
     user = repository.find(3)
     assert user == User(3, 'Ben', 'Smith', 'bensmith@yahoo.com', 'bennyS', 'securepass22', '073456789' )
+
+
+"""
+When we call UserRepository#create
+We get a new record in the database.
+"""
+def test_create_new_user(db_connection):
+    db_connection.seed("seeds/web_data.sql")
+    repository = UserRepository(db_connection)
+
+    created_user = repository.create(User(None, 'testfirstname', 'testlastname', 'test@hotmail.co.uk', 'testuser', 'testpassword', '01234567'))
+    assert created_user == User(8,'testfirstname', 'testlastname', 'test@hotmail.co.uk', 'testuser', 'testpassword', '01234567')
+
+    result = repository.get_all_users()
+    assert result == [
+        User(1,'Dom', 'Nowak', 'domino@gmail.com', 'dom123', 'password123', '071234674'),
+        User(2,'Alice', 'Kowalski', 'alicek@gmail.com', 'alicek12', 'mypassword1', '072345678'),
+        User(3,'Ben', 'Smith', 'bensmith@yahoo.com', 'bennyS', 'securepass22', '073456789'),
+        User(4,'Clara', 'Zielinski', 'claraz@gmail.com', 'cziel', 'pass4321', '074567890'),
+        User(5,'David', 'Lee', 'davidl@hotmail.com', 'dlee90', 'qwerty987', '075678901'),
+        User(6,'Ella', 'Nowicka', 'ellanowicka@gmail.com', 'ellaN', 'helloWorld55', '076789012'),
+        User(7,'Felix', 'Brown', 'felixb@outlook.com', 'fbrown', 'testpass66', '077890123'),
+        User(8,'testfirstname', 'testlastname', 'test@hotmail.co.uk', 'testuser', '9f735e0df9a1ddc702bf0a1a7b83033f9f7153a00c29de82cedadc9957289b05', '01234567')
+    ]
