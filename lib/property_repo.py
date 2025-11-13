@@ -128,8 +128,8 @@ class PropertyRepo:
         return list(properties_dict.values())
     
     """
-        Marks a property as booked in the database.
-        """
+    Marks a property as booked in the database.
+    """
     def mark_as_booked(self, property_id: int):
         self._connection.execute(
             "UPDATE Properties SET is_booked = TRUE WHERE property_id = %s",

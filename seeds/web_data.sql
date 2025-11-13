@@ -32,7 +32,7 @@ CREATE TABLE Properties (
     votes INTEGER DEFAULT 0,
     property_type TEXT,
     no_rooms INTEGER,
-    is_booked BOOLEAN,
+    is_booked BOOLEAN DEFAULT FALSE,
     created_at TIMESTAMP DEFAULT NOW(),
     CONSTRAINT fk_user
         FOREIGN KEY (user_id)

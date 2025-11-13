@@ -1,5 +1,5 @@
 from datetime import date
-from lib.booking import Booking
+from lib.booking_model import Booking
 
 """
 Booking constructs with all of the values from the init function
