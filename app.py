@@ -130,9 +130,9 @@ def create_booking():
 
 # GET /new
 # Returns a form to create a new user
-@app.route('/newuser', methods=['GET'])
+@app.route('/signup', methods=['GET'])
 def get_new_user():
-    return render_template('new_user.html')
+    return render_template('signup.html')
 
 # POST /signup
 # Creates a new user
@@ -142,7 +142,7 @@ def create_user():
         data = UserValidator(**request.form)
     except ValidationError as e:
         errors = e.errors()
-        return render_template('new_user.html', user=request.form), 400
+        return render_template('signup.html', user=request.form), 400
     
     connection = get_flask_database_connection(app)
     repository = UserRepository(connection)
@@ -161,7 +161,7 @@ def create_user():
 
 # GET /loginpage
 # Shows a login page
-@app.route('/loginpage', methods=['GET'])
+@app.route('/login', methods=['GET'])
 def get_login_page():
     return render_template('login.html')
 
