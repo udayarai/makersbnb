@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>MakersBnB</title>
+<meta charset="utf-8">
+<link rel="stylesheet" href="/static/signin_page.css" >
+</head>
+<body>
+    <header class="main-header">
+        <a href="/" class="link">
+            <div class="logo">MakersBnB</div>
+        </a>
+    </header>
+    <section class="signup-section">
+        <div class="signup-container">
+            <h1>Sign up</h1>
+            
+            {% if errors %}
+            <div class="error-message">
+                {% for error in errors %}
+                <p>{{ error }}</p>
+                {% endfor %}
+            </div>
+            {% endif %}
+            
+            <form action="/signup" method="post" class="signup-form">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="first_name">First name</label>
+                        <input type="text" name="first_name" id="first_name" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="last_name">Last name</label>
+                        <input type="text" name="last_name" id="last_name" required>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" name="email" id="email" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input type="text" name="username" id="username" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="password_hash">Password</label>
+                    <input type="password" name="password_hash" id="password_hash" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="phone_number">Phone number</label>
+                    <input type="tel" name="phone_number" id="phone_number" required>
+                </div>
+                
+                <button type="submit" class="signup-button">Sign up</button>
+                
+                <p class="login-link">Have an account? <a href="/login">Login</a></p>
+            </form>
+        </div>
+    </section>
+</body>
+</html>
