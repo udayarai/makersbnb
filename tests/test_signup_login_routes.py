@@ -6,7 +6,7 @@ We see it in the users index
 """
 def test_create_user(db_connection, page, test_web_address):
     db_connection.seed("seeds/web_data.sql")
-    page.goto(f"http://{test_web_address}/newuser")
+    page.goto(f"http://{test_web_address}/signup")
 
     page.fill("input[name='first_name']", "TestFirstName")
     page.fill("input[name='last_name']", "TestLastName")
