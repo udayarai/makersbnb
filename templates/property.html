@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>MakersBnB</title>
+        <link rel="stylesheet" href="/static/property_page.css" >
+    </head>
+
+    <body>
+        <header class="main-header">
+            <a href="/" class="link">
+                <div class="logo">MakersBnB</div>
+            </a>
+            <div class="header-actions">
+                <a href="/mybookings" class="link">
+                    <div class="my-bookings-btn">My bookings</div>
+                </a>
+                <a href="/login" class="link">
+                    <div class="login">Login</div>
+                </a>
+            </div>
+        </header>
+
+        <section class="property">
+            <div class="property-container">
+                <h1 class="property-title">{{property.title}}</h1>
+                
+                <div class="property-images">
+                    <div class="main-image">
+                        <img src="{{property.photo_urls[0]}}" alt="Main property view">
+                    </div>
+                    <div class="secondary-image">
+                        <img src="{{property.photo_urls[1]}}" alt="Secondary property view">
+                    </div>
+                </div>
+                
+                <div class="property-details">
+                    <h3 class="property-location">{{property.location}}</h3>
+                    <p class="property-rooms">{{property.no_rooms}} bedroom apartment</p>
+                    <p class="property-price">£{{property.price}}0 per night</p>
+                </div>
+
+                <div class="property-description-section">
+                    <h3>Description</h3>
+                    <p>{{property.description}}</p>
+                </div>
+
+                <div class="booking-section">
+                    <h3>Book this property</h3>
+                    <form id="booking-form" action="/booking/create" method="POST">
+                        <input type="hidden" name="property_id" value="{{property.property_id}}">
+                        <input type="hidden" id="total_price" name="total_price" value="">
+                        <input type="hidden" id="num_nights" name="num_nights" value="">
+                        
+                        <div class="date-inputs">
+                            <div class="date-input-group">
+                                <label for="check-in">Check-in</label>
+                                <input type="date" id="check-in" name="check_in_date" required>
+                            </div>
+                            
+                            <div class="date-input-group">
+                                <label for="check-out">Check-out</label>
+                                <input type="date" id="check-out" name="check_out_date" required>
+                            </div>
+                        </div>
+                        
+                        <div class="booking-summary">
+                            <p class="nights-count">Select dates to see total</p>
+                            <p class="total-price"></p>
+                        </div>
+                        
+                        <button type="submit" class="book-button">Book Now</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <script src="/static/booking.js"></script>
+    </body>
+</html>

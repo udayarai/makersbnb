@@ -19,12 +19,39 @@ body {
     z-index: 100;
 }
 
+.link {
+    text-decoration: none;
+    cursor: pointer;
+}
+
 .logo {
     font-size: 28px;
     font-weight: 700;
     color: #e63946;
     font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', sans-serif;
     letter-spacing: -0.5px;
+}
+
+.header-actions {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+
+.my-bookings-btn {
+    font-size: 16px;
+    color: #333;
+    cursor: pointer;
+    padding: 8px 20px;
+    border: 1px solid transparent;
+    border-radius: 20px;
+    transition: all 0.2s ease;
+}
+
+.my-bookings-btn:hover {
+    background-color: #f8f8f8;
+    border-color: #e63946;
+    color: #e63946;
 }
 
 .login {
@@ -73,6 +100,9 @@ body {
   background: #fff;
   box-shadow: 0 2px 4px rgba(0,0,0,0.08);
   transition: box-shadow 0.2s ease;
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3 / 2;
 }
 
 .gallery:hover {
@@ -81,7 +111,8 @@ body {
 
 .gallery img {
   width: 100%;
-  height: auto;
+  height: 100%;
+  object-fit: cover;
   display: block;
 }
 
