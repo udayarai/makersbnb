@@ -18,113 +18,50 @@
                 <div class="login">Login</div>
             </a>
         </header>
-        
+
         <section class="most-popular">
             <h2>Most Popular</h2>
                 <div class="gallery-grid">
-                <a href="/listing/1" class="responsive">
-                    <div class="gallery">
-                        <img src="img_5terre.jpg" alt="Home 1" width="600" height="400">
-                    </div>
-                    <h3 class="gallery-title">Title 1</h3>
-                    <p class="gallery-desc">£120 per night 2 bed apartment</p>
-                </a>
-        
-                <a href="/listing/2" class="responsive">
-                    <div class="gallery">
-                        <img src="img_5terre.jpg" alt="Home 2" width="600" height="400">
-                    </div>
-                    <h3 class="gallery-title">Title 3</h3>
-                    <p class="gallery-desc">£120 per night 2 bed apartment</p>
-                </a>
-        
-                <a href="/listing/3" class="responsive">
-                    <div class="gallery">
-                        <img src="img_5terre.jpg" alt="Home 3" width="600" height="400">
-                    </div>
-                    <h3 class="gallery-title">Title 3</h3>
-                    <p class="gallery-desc">£120 per night 2 bed apartment</p>
-                </a>
-        
-                <a href="/listing/4" class="responsive">
-                    <div class="gallery">
-                        <img src="img_5terre.jpg" alt="Home 4" width="600" height="400">
-                    </div>
-                    <h3 class="gallery-title">Title 4</h3>
-                    <p class="gallery-desc">£120 per night 2 bed apartment</p>
-                </a>
+                    {% for property in popular_properties %}
+                    <a href="/property/{{property.property_id}}" class="responsive">
+                        <div class="gallery">
+                            <img src="{{property.photo_urls[0]}}" alt="Home {{property.property_id}}">
+                        </div>
+                        <h3 class="gallery-title">{{property.title}}</h3>
+                        <p class="gallery-desc">£{{property.price}}0 per night · {{property.no_rooms}} bed {{property.property_type}}</p>
+                    </a>
+                    {% endfor %}
+                </div>
             </section>
 
             <section class="london-homes">
                 <h2>Popular homes in London</h2>
-                    <div class="gallery-grid">
-                    <a href="/listing/1" class="responsive">
+                <div class="gallery-grid">
+                    {% for property in london_properties %}
+                    <a href="/property/{{property.property_id}}" class="responsive">
                         <div class="gallery">
-                            <img src="img_5terre.jpg" alt="Home 1" width="600" height="400">
+                            <img src="{{property.photo_urls[0]}}" alt="Home {{property.property_id}}">
                         </div>
-                        <h3 class="gallery-title">Title 1</h3>
-                        <p class="gallery-desc">£120 per night 2 bed apartment</p>
+                        <h3 class="gallery-title">{{property.title}}</h3>
+                        <p class="gallery-desc">£{{property.price}}0 per night · {{property.no_rooms}} bed {{property.property_type}}</p>
                     </a>
-            
-                    <a href="/listing/2" class="responsive">
-                        <div class="gallery">
-                            <img src="img_5terre.jpg" alt="Home 2" width="600" height="400">
-                        </div>
-                        <h3 class="gallery-title">Title 3</h3>
-                        <p class="gallery-desc">£120 per night 2 bed apartment</p>
-                    </a>
-            
-                    <a href="/listing/3" class="responsive">
-                        <div class="gallery">
-                            <img src="img_5terre.jpg" alt="Home 3" width="600" height="400">
-                        </div>
-                        <h3 class="gallery-title">Title 3</h3>
-                        <p class="gallery-desc">£120 per night 2 bed apartment</p>
-                    </a>
-            
-                    <a href="/listing/4" class="responsive">
-                        <div class="gallery">
-                            <img src="img_5terre.jpg" alt="Home 4" width="600" height="400">
-                        </div>
-                        <h3 class="gallery-title">Title 4</h3>
-                        <p class="gallery-desc">£120 per night 2 bed apartment</p>
-                    </a>
-                </section>
+                    {% endfor %}
+                </div>
+            </section>
 
             <section class="manchester-homes">
                 <h2>Popular homes in Manchester</h2>
-                    <div class="gallery-grid">
-                    <a href="/listing/1" class="responsive">
+                <div class="gallery-grid">
+                    {% for property in manchester_properties %}
+                    <a href="/property/{{property.property_id}}" class="responsive">
                         <div class="gallery">
-                            <img src="img_5terre.jpg" alt="Home 1" width="600" height="400">
+                            <img src="{{property.photo_urls[0]}}" alt="Home {{property.property_id}}">
                         </div>
-                        <h3 class="gallery-title">Title 1</h3>
-                        <p class="gallery-desc">£120 per night 2 bed apartment</p>
+                        <h3 class="gallery-title">{{property.title}}</h3>
+                        <p class="gallery-desc">£{{property.price}}0 per night · {{property.no_rooms}} bed {{property.property_type}}</p>
                     </a>
-            
-                    <a href="/listing/2" class="responsive">
-                        <div class="gallery">
-                            <img src="img_5terre.jpg" alt="Home 2" width="600" height="400">
-                        </div>
-                        <h3 class="gallery-title">Title 3</h3>
-                        <p class="gallery-desc">£120 per night 2 bed apartment</p>
-                    </a>
-            
-                    <a href="/listing/3" class="responsive">
-                        <div class="gallery">
-                            <img src="img_5terre.jpg" alt="Home 3" width="600" height="400">
-                        </div>
-                        <h3 class="gallery-title">Title 3</h3>
-                        <p class="gallery-desc">£120 per night 2 bed apartment</p>
-                    </a>
-            
-                    <a href="/listing/4" class="responsive">
-                        <div class="gallery">
-                            <img src="img_5terre.jpg" alt="Home 4" width="600" height="400">
-                        </div>
-                        <h3 class="gallery-title">Title 4</h3>
-                        <p class="gallery-desc">£120 per night 2 bed apartment</p>
-                    </a>
-                </section>
+                    {% endfor %}
+                </div>
+            </section>
     </body>
 </html>
