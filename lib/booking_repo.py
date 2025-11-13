@@ -39,7 +39,9 @@ class BookingRepo:
         booking_id = result[0]['booking_id']
         created_at = result[0]['created_at']
         
-
+        """
+        Call the is booked method on a specific property
+        """
         self._property_repo.mark_as_booked(property_id, True)
 
         return Booking(
