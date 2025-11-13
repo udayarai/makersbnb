@@ -130,7 +130,7 @@ def create_booking():
 
 # GET /new
 # Returns a form to create a new user
-@app.route('/newuser', methods=['GET'])
+@app.route('/signup', methods=['GET'])
 def get_new_user():
     return render_template('new_user.html')
 
@@ -161,7 +161,7 @@ def create_user():
 
 # GET /loginpage
 # Shows a login page
-@app.route('/loginpage', methods=['GET'])
+@app.route('/login', methods=['GET'])
 def get_login_page():
     return render_template('login.html')
 
