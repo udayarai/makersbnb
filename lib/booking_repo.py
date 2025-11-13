@@ -52,3 +52,58 @@ class BookingRepo:
             num_of_nights=num_of_nights,
             created_at=created_at
         )
+    """
+    Here we get all the bookings a user has made and sort them with the most upcoming
+    """
+    def get_bookings_by_user_id(self, user_id):
+        query = """
+            SELECT
+            Bookings.booking_id,
+            Bookings.user_id,
+            Bookings.property_id,
+            Bookings.booking_start_date,
+            Bookings.booking_end_date,
+            Bookings.total_price,
+            Bookings.num_of_nights,
+            Bookings.created_at,
+            Properties.title,
+            Properties.description,
+            Properties.price,
+            Properties.address,
+            Properties.city,
+            Properties.votes,
+            Properties.property_type,
+            Properties.no_rooms,
+            Properties.is_booked,
+            Properties.created_at AS property_created_at
+        FROM Bookings
+        JOIN Properties ON Bookings.property_id = Properties.property_id
+        WHERE Bookings.user_id = %s
+        ORDER BY Bookings.booking_start_date ASC
+    """
+        results = self._connection.execute(query, (user_id,))
+        bookings = []
+        #Creating a booking object
+        for row in results:
+            booking = Booking(
+                booking_id=row['booking_id'],
+                user_id=row['user_id'],
+                property_id=row['property_id'],
+                booking_start_date=row['booking_start_date'],
+                booking_end_date=row['booking_end_date'],
+                total_price=row['total_price'],
+                num_of_nights=row['num_of_nights'],
+                created_at=row['created_at']
+            )
+
+            #Attaching property info as an attribute to the booking
+
+            booking.property = {
+                'name': row['title'],
+                'description': row['description'],
+                'price': row['price'],
+                'is_booked': row['is_booked']
+            }
+
+            bookings.append(booking)
+        return bookings
