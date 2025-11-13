@@ -186,7 +186,7 @@ def test_mark_as_booked(db_connection):
     assert prop_before.is_booked == False
 
     # Marking as booked
-    repo.mark_as_booked(property_id)
+    repo.mark_as_booked(property_id, True)
 
     # Fetching again to check if it updated
     prop_after = repo.get_by_property_id(property_id)
