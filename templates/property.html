@@ -38,7 +38,37 @@
                     <h3>Description</h3>
                     <p>{{property.description}}</p>
                 </div>
+
+                <div class="booking-section">
+                    <h3>Book this property</h3>
+                    <form id="booking-form" action="/booking/create" method="POST">
+                        <input type="hidden" name="property_id" value="{{property.property_id}}">
+                        <input type="hidden" id="total_price" name="total_price" value="">
+                        <input type="hidden" id="num_nights" name="num_nights" value="">
+                        
+                        <div class="date-inputs">
+                            <div class="date-input-group">
+                                <label for="check-in">Check-in</label>
+                                <input type="date" id="check-in" name="check_in_date" required>
+                            </div>
+                            
+                            <div class="date-input-group">
+                                <label for="check-out">Check-out</label>
+                                <input type="date" id="check-out" name="check_out_date" required>
+                            </div>
+                        </div>
+                        
+                        <div class="booking-summary">
+                            <p class="nights-count">Select dates to see total</p>
+                            <p class="total-price"></p>
+                        </div>
+                        
+                        <button type="submit" class="book-button">Book Now</button>
+                    </form>
+                </div>
             </div>
         </section>
+
+        <script src="/static/booking.js"></script>
     </body>
 </html>
