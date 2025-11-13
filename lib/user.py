@@ -2,15 +2,19 @@ from datetime import datetime
 import hashlib
 
 class User:
-    def __init__(self, user_id, first_name, last_name, email, username, password_hash, phone_number, created_at=None):
+    def __init__(self, user_id, first_name, last_name, email, username, password_hash, phone_number, created_at=None, is_hashed=False, is_logged=False):
         self.user_id = user_id
         self.first_name = first_name
         self.last_name = last_name
         self.email = email
         self.username = username
-        self.password_hash = self._hash_password(password_hash)
+        if is_hashed:
+            self.password_hash = password_hash
+        else:
+            self.password_hash = self._hash_password(password_hash)
         self.phone_number = phone_number
         self.created_at = created_at or datetime.now()
+        self.is_logged = is_logged
 
     def __repr__(self):
         return f"User({self.user_id}, {self.first_name}, {self.last_name}, {self.email}, {self.username}, {self.password_hash}, {self.phone_number})"
@@ -26,6 +30,7 @@ class User:
             self.username == other.username and
             self.password_hash == other.password_hash and
             self.phone_number == other.phone_number
+            
         )
     
     """Convert plain password into SHA-256 hash."""

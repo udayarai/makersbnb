@@ -17,7 +17,8 @@ CREATE TABLE Users (
     username VARCHAR (255) UNIQUE,
     password_hash VARCHAR(255),
     phone_number VARCHAR(20),
-    created_at TIMESTAMP DEFAULT NOW()
+    created_at TIMESTAMP DEFAULT NOW(), 
+    is_logged BOOLEAN
 );
 -- PROPERTY TABLE
 CREATE SEQUENCE IF NOT EXISTS Properties_id_seq;
@@ -73,14 +74,14 @@ CREATE TABLE Bookings (
 );
 
 
-INSERT INTO Users (first_name, last_name, email, username, password_hash, phone_number) VALUES ('Dom', 'Nowak', 'domino@gmail.com', 'dom123', 'password123', '071234674');
-INSERT INTO Users (first_name, last_name, email, username, password_hash, phone_number) VALUES ('Alice', 'Kowalski', 'alicek@gmail.com', 'alicek12', 'mypassword1', '072345678');
-INSERT INTO Users (first_name, last_name, email, username, password_hash, phone_number) VALUES ('Ben', 'Smith', 'bensmith@yahoo.com', 'bennyS', 'securepass22', '073456789');
-INSERT INTO Users (first_name, last_name, email, username, password_hash, phone_number) VALUES ('Clara', 'Zielinski', 'claraz@gmail.com', 'cziel', 'pass4321', '074567890');
-INSERT INTO Users (first_name, last_name, email, username, password_hash, phone_number) VALUES ('David', 'Lee', 'davidl@hotmail.com', 'dlee90', 'qwerty987', '075678901');
-INSERT INTO Users (first_name, last_name, email, username, password_hash, phone_number) VALUES ('Ella', 'Nowicka', 'ellanowicka@gmail.com', 'ellaN', 'helloWorld55', '076789012');
-INSERT INTO Users (first_name, last_name, email, username, password_hash, phone_number) VALUES ('Felix', 'Brown', 'felixb@outlook.com', 'fbrown', 'testpass66', '077890123');
-
+INSERT INTO Users (first_name, last_name, email, username, password_hash, phone_number, is_logged) VALUES ('Dom', 'Nowak', 'domino@gmail.com', 'dom123', 'password123', '071234674', FALSE);
+INSERT INTO Users (first_name, last_name, email, username, password_hash, phone_number, is_logged) VALUES ('Alice', 'Kowalski', 'alicek@gmail.com', 'alicek12', 'mypassword1', '072345678', FALSE);
+INSERT INTO Users (first_name, last_name, email, username, password_hash, phone_number, is_logged) VALUES ('Ben', 'Smith', 'bensmith@yahoo.com', 'bennyS', 'securepass22', '073456789', FALSE);
+INSERT INTO Users (first_name, last_name, email, username, password_hash, phone_number, is_logged) VALUES ('Clara', 'Zielinski', 'claraz@gmail.com', 'cziel', 'pass4321', '074567890', FALSE);
+INSERT INTO Users (first_name, last_name, email, username, password_hash, phone_number, is_logged) VALUES ('David', 'Lee', 'davidl@hotmail.com', 'dlee90', 'qwerty987', '075678901', FALSE);
+INSERT INTO Users (first_name, last_name, email, username, password_hash, phone_number, is_logged) VALUES ('Ella', 'Nowicka', 'ellanowicka@gmail.com', 'ellaN', 'helloWorld55', '076789012', FALSE);
+INSERT INTO Users (first_name, last_name, email, username, password_hash, phone_number, is_logged) VALUES ('Felix', 'Brown', 'felixb@outlook.com', 'fbrown', 'testpass66', '077890123', FALSE);
+INSERT INTO Users (first_name, last_name, email, username, password_hash, phone_number, is_logged) VALUES ('Udaya', 'Rai', 'udayarai@hello.com', 'udayarai', '0e977053f316e4763a2f7db95510208f1a8e4300b38abcd256cfdcc90f65331a', '123985976', FALSE);
 
 
 INSERT INTO Properties (user_id, title, description, price, address, city, votes, property_type, no_rooms, is_booked) VALUES (2, 'Modern Apartment', 'Stylish apartment in the city center with great skyline views.', 200.0, '45 High Street', 'London', 120, 'Apartment', 2, FALSE);

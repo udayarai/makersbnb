@@ -23,6 +23,38 @@ class UserRepository:
             'SELECT * from users WHERE user_id = %s', [user_id])
         row = rows[0]
         return User(row["user_id"], row["first_name"], row["last_name"], row["email"], row["username"], row["password_hash"], row["phone_number"])
+
+    def find_user_for_login(self, username, plain_password):
+        rows = self._connection.execute(
+            'SELECT * from users WHERE username = %s', [username])
+        
+        if not rows:
+            return None  # user not found
+
+        row = rows[0]
+        
+        user = User(
+            row["user_id"],
+            row["first_name"],
+            row["last_name"],
+            row["email"],
+            row["username"],
+            row["password_hash"],  # stored hash
+            row["phone_number"],
+            is_hashed=True, 
+            is_logged=False
+        )
+
+        # print("DEBUG: stored hash in DB ->", user.password_hash)
+        # print("DEBUG: hash of entered password ->", user._hash_password(plain_password))
+        # print("DEBUG: raw entered password ->", plain_password)
+
+        if user.verify_password(plain_password):
+            self._connection.execute(
+            'UPDATE users SET is_logged = TRUE WHERE username = %s', [username])
+            return user
+        else:
+            return None
     
     # Create a new user
     def create(self, user):
@@ -31,8 +63,12 @@ class UserRepository:
         row = rows[0]
         user.user_id = row["user_id"]
         return user
+    
+    def logout(self, username):
+        self._connection.execute(
+            'UPDATE users SET is_logged = FALSE WHERE username = %s', [username])
 
-
+    
 
 
 

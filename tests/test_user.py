@@ -14,6 +14,7 @@ def test_user_constructs():
     assert user.username == "testuser"
     assert user.password_hash == "9f735e0df9a1ddc702bf0a1a7b83033f9f7153a00c29de82cedadc9957289b05"
     assert user.phone_number == "01234567"
+    assert user.is_logged == False
 
     after = datetime.now()
 
