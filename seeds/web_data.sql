@@ -4,6 +4,8 @@ DROP TABLE IF EXISTS Properties;
 DROP SEQUENCE IF EXISTS Properties_id_seq;
 DROP TABLE IF EXISTS Users;
 DROP SEQUENCE IF EXISTS Users_id_seq;
+DROP TABLE IF EXISTS Bookings;
+DROP SEQUENCE IF EXISTS Bookings_id_seq;
 
 -- USER TABLE
 CREATE SEQUENCE IF NOT EXISTS Users_id_seq;
@@ -49,6 +51,28 @@ CREATE TABLE Photos (
         ON DELETE CASCADE
 );
 
+-- BOOKING TABLE
+CREATE SEQUENCE IF NOT EXISTS Bookings_id_seq;
+CREATE TABLE Bookings (
+    booking_id SERIAL PRIMARY KEY,
+    user_id INTEGER NOT NULL,
+    property_id INTEGER NOT NULL,
+    booking_start_date DATE NOT NULL,
+    booking_end_date DATE NOT NULL,
+    total_price DOUBLE PRECISION,
+    num_of_nights INTEGER,
+    created_at TIMESTAMP DEFAULT NOW(),
+    CONSTRAINT fk_property
+        FOREIGN KEY (property_id)
+        REFERENCES Properties(property_id)
+        ON DELETE CASCADE,
+    CONSTRAINT fk_user
+        FOREIGN KEY (user_id)
+        REFERENCES Users(user_id)
+        ON DELETE CASCADE
+);
+
+
 INSERT INTO Users (first_name, last_name, email, username, password_hash, phone_number) VALUES ('Dom', 'Nowak', 'domino@gmail.com', 'dom123', 'password123', '071234674');
 INSERT INTO Users (first_name, last_name, email, username, password_hash, phone_number) VALUES ('Alice', 'Kowalski', 'alicek@gmail.com', 'alicek12', 'mypassword1', '072345678');
 INSERT INTO Users (first_name, last_name, email, username, password_hash, phone_number) VALUES ('Ben', 'Smith', 'bensmith@yahoo.com', 'bennyS', 'securepass22', '073456789');
@@ -85,3 +109,9 @@ INSERT INTO Photos (property_id, url) VALUES (7, 'https://images.pexels.com/phot
 INSERT INTO Photos (property_id, url) VALUES (7, 'https://images.pexels.com/photos/3288104/pexels-photo-3288104.png');
 INSERT INTO Photos (property_id, url) VALUES (8, 'https://images.pexels.com/photos/2416933/pexels-photo-2416933.jpeg');
 INSERT INTO Photos (property_id, url) VALUES (8, 'https://images.pexels.com/photos/6782437/pexels-photo-6782437.jpeg');
+
+
+INSERT INTO Bookings (user_id, property_id, booking_start_date, booking_end_date, total_price, num_of_nights)
+VALUES 
+(1, 2, '2025-12-01', '2025-12-05', 800.00, 4),
+(1, 3, '2026-01-10', '2026-01-15', 1250.00, 5);
