@@ -137,6 +137,12 @@ body {
 }
 
 /* Property Description Section */
+.property-description-section {
+    padding-bottom: 20px;
+    border-bottom: 1px solid #e0e0e0;
+    margin-bottom: 20px;
+}
+
 .property-description-section h3 {
     font-size: 20px;
     font-weight: 600;
@@ -151,6 +157,107 @@ body {
     margin: 0;
 }
 
+/* Booking Section */
+.booking-section {
+    margin-top: 20px;
+}
+
+.booking-section h3 {
+    font-size: 20px;
+    font-weight: 600;
+    color: #222;
+    margin: 0 0 20px 0;
+}
+
+#booking-form {
+    background-color: #f9f9f9;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    padding: 24px;
+}
+
+.date-inputs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.date-input-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.date-input-group label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #222;
+    margin-bottom: 8px;
+}
+
+.date-input-group input[type="date"] {
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    font-size: 16px;
+    font-family: inherit;
+    background-color: #fff;
+    cursor: pointer;
+    transition: border-color 0.2s ease;
+}
+
+.date-input-group input[type="date"]:hover {
+    border-color: #e63946;
+}
+
+.date-input-group input[type="date"]:focus {
+    outline: none;
+    border-color: #e63946;
+    box-shadow: 0 0 0 3px rgba(230, 57, 70, 0.1);
+}
+
+.booking-summary {
+    background-color: #fff;
+    padding: 16px;
+    border-radius: 6px;
+    margin-bottom: 20px;
+}
+
+.nights-count {
+    font-size: 16px;
+    color: #666;
+    margin: 0 0 8px 0;
+}
+
+.total-price {
+    font-size: 20px;
+    font-weight: 700;
+    color: #e63946;
+    margin: 0;
+}
+
+.book-button {
+    width: 100%;
+    padding: 14px;
+    background-color: #e63946;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.book-button:hover {
+    background-color: #d32f3f;
+}
+
+.book-button:disabled {
+    background-color: #ccc;
+    cursor: not-allowed;
+}
+
 /* Responsive Design */
 @media (max-width: 768px) {
     .property-images {
@@ -160,5 +267,13 @@ body {
     .main-image,
     .secondary-image {
         height: 300px;
+    }
+    
+    .date-inputs {
+        grid-template-columns: 1fr;
+    }
+    
+    #booking-form {
+        padding: 16px;
     }
 }
