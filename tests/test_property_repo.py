@@ -28,7 +28,7 @@ def test_get_all_properties(db_connection):
     expected_properties = [
         (1, 2, 'Modern Apartment',
         'Stylish apartment in the city center with great skyline views.',
-        200.0, '45 High Street', 'London', 120, 'Apartment', 2, True,
+        200.0, '45 High Street', 'London', 120, 'Apartment', 2, False,
         [
             'https://images.pexels.com/photos/106399/pexels-photo-106399.jpeg',
             'https://images.pexels.com/photos/186077/pexels-photo-186077.jpeg'
@@ -49,7 +49,7 @@ def test_get_all_properties(db_connection):
         ]),
         (4, 2, 'Downtown Loft',
         'Open-plan loft with industrial design and modern amenities.',
-        180.0, '10 Brick Lane', 'Manchester', 134, 'Loft', 1, True,
+        180.0, '10 Brick Lane', 'Manchester', 134, 'Loft', 1, False,
         [
             'https://images.pexels.com/photos/323775/pexels-photo-323775.jpeg',
             'https://images.pexels.com/photos/323772/pexels-photo-323772.jpeg'
@@ -70,7 +70,7 @@ def test_get_all_properties(db_connection):
         ]),
         (7, 3, 'Luxury Penthouse',
         'Top-floor penthouse with panoramic city views and private balcony.',
-        500.0, '120 Skyline Tower', 'London', 210, 'Penthouse', 3, True,
+        500.0, '120 Skyline Tower', 'London', 210, 'Penthouse', 3, False,
         [
             'https://images.pexels.com/photos/6758776/pexels-photo-6758776.jpeg',
             'https://images.pexels.com/photos/3288104/pexels-photo-3288104.png'
@@ -84,23 +84,24 @@ def test_get_all_properties(db_connection):
         ]),
     ]
 
-    # Compare all properties by key fields
+    # Comparing all properties by key fields
     assert [key_fields(p) for p in properties] == expected_properties
-
+"""
+testing to get property by ID
+"""
 def test_get_by_property_id(db_connection):
-    # Seed the database
+    
     db_connection.seed('seeds/web_data.sql')
     
-    # Create the repo
     repo = PropertyRepo(db_connection)
     
-    # Choose a property we know exists
+    
     property_id = 1
     
-    # Call the method
+    
     prop = repo.get_by_property_id(property_id)
     
-    # Check the main fields
+    # Checking the main fields
     assert prop.property_id == 1
     assert prop.user_id == 2
     assert prop.title == 'Modern Apartment'
@@ -111,56 +112,82 @@ def test_get_by_property_id(db_connection):
     assert prop.votes == 120
     assert prop.property_type == 'Apartment'
     assert prop.no_rooms == 2
-    assert prop.is_booked is True
+    assert prop.is_booked is False
     
-    # Check all photo URLs are present
+    # Checking all photo URLs are present
     expected_urls = [
         'https://images.pexels.com/photos/106399/pexels-photo-106399.jpeg',
         'https://images.pexels.com/photos/186077/pexels-photo-186077.jpeg'
     ]
     assert prop.photo_urls == expected_urls
-
+"""
+testing to get property by location
+"""
 def test_get_by_location(db_connection):
-    # Seed the database with known test data
+    
     db_connection.seed('seeds/web_data.sql')
 
-    # Create the repository
+    
     repo = PropertyRepo(db_connection)
 
-    # Choose a location we know exists in the seed data
+    
     test_city = 'London'
 
-    # Call the method
+    
     properties = repo.get_by_location(test_city)
 
-    # Basic assertions
+    
     assert isinstance(properties, list)
     assert len(properties) > 0  # there should be at least one property in London
 
-    # Check that each property returned is in the correct city
+    # Checking that each property returned is in the correct city
     for prop in properties:
         assert prop.city == test_city
-        # Also check photo_urls is a list
+        # Also checking photo_urls is a list
         assert isinstance(prop.photo_urls, list)
-
+"""
+testing to get all properties by votes ranking
+"""
 def test_all_by_popularity(db_connection):
-    # Seed the database
+    
     db_connection.seed('seeds/web_data.sql')
 
-    # Create the repo
+    
     repo = PropertyRepo(db_connection)
 
-    # Call the method
+    
     properties = repo.all_from_most_popular_to_least()
 
-    # Assertions
+    
     assert isinstance(properties, list)
     assert len(properties) > 0  # should return at least one property
 
-    # Ensure properties are sorted by votes descending
+    # Ensuring properties are sorted by votes descending
     votes = [prop.votes for prop in properties]
     assert votes == sorted(votes, reverse=True)
 
     # Ensure each property has a photo_urls list
     for prop in properties:
         assert isinstance(prop.photo_urls, list)
+"""
+test that a property is booked
+"""
+def test_mark_as_booked(db_connection):
+    db_connection.seed('seeds/web_data.sql')
+
+    
+    repo = PropertyRepo(db_connection)
+
+    
+    property_id = 1
+
+    #Ensuring it starts as not booked
+    prop_before = repo.get_by_property_id(property_id)
+    assert prop_before.is_booked == False
+
+    # Marking as booked
+    repo.mark_as_booked(property_id)
+
+    # Fetching again to check if it updated
+    prop_after = repo.get_by_property_id(property_id)
+    assert prop_after.is_booked == True
