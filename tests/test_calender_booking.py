@@ -40,7 +40,9 @@ class TestBookingDateConversion:
         response = client.post('/booking/create', data={
             'property_id': '1',
             'check_in_date': check_in,
-            'check_out_date': check_out
+            'check_out_date': check_out,
+            'num_nights': '3',
+            'total_price': '300.00'
         })
         
         assert response.status_code == 200
@@ -54,7 +56,9 @@ class TestBookingDateConversion:
         response = client.post('/booking/create', data={
             'property_id': '1',
             'check_in_date': check_in,
-            'check_out_date': check_out
+            'check_out_date': check_out,
+            'num_nights': '5',
+            'total_price': '500.00'
         })
         
         assert response.status_code == 200

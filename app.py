@@ -46,6 +46,17 @@ def property_page(id):
     property = repo.get_by_property_id(id)
     return render_template('property.html', property=property)
 
+@app.route('/mybookings', methods=['GET'])
+def my_bookings():
+    # connection = get_flask_database_connection(app)
+    # connection.connect()
+
+    # repo = PropertyRepo(connection)
+    # logged_in_user_id = 1 # TODO: Get logged in user id from session
+
+    # my_bookings = repo.get_bookings_by_user_id(logged_in_user_id)
+
+    return render_template('mybookings.html')
 
 """
 Expects: property_id, check_in_date, check_out_date, total_price, num_nights
