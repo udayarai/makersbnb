@@ -55,3 +55,23 @@ def test_create_new_user(db_connection):
         User(8,'Udaya', 'Rai', 'udayarai@hello.com', 'udayarai', '0e977053f316e4763a2f7db95510208f1a8e4300b38abcd256cfdcc90f65331a', '123985976', False),
         User(9,'testfirstname', 'testlastname', 'test@hotmail.co.uk', 'testuser', '9f735e0df9a1ddc702bf0a1a7b83033f9f7153a00c29de82cedadc9957289b05', '01234567', False)
     ]
+
+"""
+User log in
+"""
+def test_log_in_user(db_connection):
+    db_connection.seed("seeds/web_data.sql")
+    repository = UserRepository(db_connection)
+    result = repository.find_user_for_login("udayarai", "udayarai123").is_logged
+    assert result == True
+
+
+"""
+User log out
+"""
+def test_log_in_user(db_connection):
+    db_connection.seed("seeds/web_data.sql")
+    repository = UserRepository(db_connection)
+    result = repository.find_user_for_login("udayarai","udayarai123")
+    logged_out = repository.logout(result.username).is_logged
+    assert logged_out == False

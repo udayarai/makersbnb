@@ -32,6 +32,7 @@ def test_request_a_booking(db_connection):
     prop = property_repo.get_by_property_id(property_id)
     assert prop.is_booked is True
 
+
 """
 Test to get all bookings that has been requested by a user
 """
