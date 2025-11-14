@@ -142,7 +142,7 @@ def create_user():
         data = UserValidator(**request.form)
     except ValidationError as e:
         errors = e.errors()
-        return render_template('signup.html', user=request.form), 400
+        return render_template('signup.html', user=request.form, errors=["Please check your input"]), 400
     
     connection = get_flask_database_connection(app)
     repository = UserRepository(connection)
@@ -154,10 +154,24 @@ def create_user():
     password_hash = request.form['password_hash']
     phone_number = request.form['phone_number']
 
-    user = User(None, first_name, last_name,email, username, password_hash, phone_number)
-    user = repository.create(user)
-
-    return redirect(f"/")
+    try:
+        user = User(None, first_name, last_name, email, username, password_hash, phone_number)
+        user = repository.create(user)
+        return redirect(f"/")
+    except Exception as e:
+        # Handle database errors (e.g., duplicate username/email)
+        error_message = str(e)
+        if 'unique constraint' in error_message.lower() or 'duplicate' in error_message.lower():
+            if 'username' in error_message.lower():
+                errors = ["Username already exists. Please choose a different username."]
+            elif 'email' in error_message.lower():
+                errors = ["Email already exists. Please use a different email."]
+            else:
+                errors = ["This account already exists. Please try different credentials."]
+        else:
+            errors = ["An error occurred while creating your account. Please try again."]
+        
+        return render_template('signup.html', user=request.form, errors=errors), 400
 
 # GET /loginpage
 # Shows a login page
