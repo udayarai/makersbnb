@@ -7,10 +7,12 @@ from pydantic import ValidationError
 from lib.validator import UserValidator, LoginValidator
 from datetime import datetime
 from lib.property_repo import *
+from lib.booking_repo import *
 
 # Create a new Flask app
 app = Flask(__name__)
 app.secret_key = os.environ.get("SECRET_KEY", "super-secret-key")
+
 
 # == Your Routes Here ==
 
@@ -18,6 +20,11 @@ app.secret_key = os.environ.get("SECRET_KEY", "super-secret-key")
 # Returns the homepage
 # Try it:
 #   ; open http://localhost:5001/index
+
+@app.context_processor
+def inject_now():
+    return {'now': datetime.now}
+
 @app.route('/', methods=['GET'])
 def get_index():
     # Creating a DB connection
@@ -54,22 +61,18 @@ def property_page(id):
 
 @app.route('/mybookings', methods=['GET'])
 def my_bookings():
-    # connection = get_flask_database_connection(app)
-    # connection.connect()
+    connection = get_flask_database_connection(app)
+    connection.connect()
 
-    # repo = PropertyRepo(connection)
-    # logged_in_user_id = 1 # TODO: Get logged in user id from session
+    property_repo = PropertyRepo(connection)
 
-    # my_bookings = repo.get_bookings_by_user_id(logged_in_user_id)
+    repo = BookingRepo(connection, property_repo)
+    logged_in_user_id = 1 # TODO: Get logged in user id from session
 
-    return render_template('mybookings.html')
+    my_bookings = repo.get_bookings_by_user_id(logged_in_user_id)
 
-"""
-Expects: property_id, check_in_date, check_out_date, total_price, num_nights
-Converts date strings to datetime objects for storage
-Stores pricing information for the booking
-Need to find a way to only allow booking if user is logged in
-"""
+    return render_template('mybookings.html', my_bookings=my_bookings)
+
 @app.route('/booking/create', methods=['POST'])
 def create_booking():
     try:
@@ -98,30 +101,23 @@ def create_booking():
         total_price_value = float(total_price) if total_price else 0
         num_nights_value = int(num_nights) if num_nights else 0
         
-        # TODO: When booking repository is created, use it here
-        # Example:
-        # connection = get_flask_database_connection(app)
-        # connection.connect()
-        # booking_repo = BookingRepo(connection)
-        # booking = booking_repo.create(
-        #     property_id=property_id,
-        #     user_id=user_id
-        #     check_in_date=check_in_date,
-        #     check_out_date=check_out_date,
-        #     total_price=total_price_value,
-        #     num_nights=num_nights_value
-        # )
+        # Create booking using repository
+        connection = get_flask_database_connection(app)
+        connection.connect()
+
+        user_id = 1  # TODO: Get logged in user id from session
+
+        property_repo = PropertyRepo(connection)
+        booking_repo = BookingRepo(connection, property_repo)
         
-        # For now, return success message with booking details
-        return f"""
-        <h1>Booking Successful!</h1>
-        <p>Property ID: {property_id}</p>
-        <p>Check-in: {check_in_date.strftime('%d %B %Y')}</p>
-        <p>Check-out: {check_out_date.strftime('%d %B %Y')}</p>
-        <p>Nights: {num_nights_value}</p>
-        <p>Total Price: £{total_price_value:,.2f}</p>
-        <a href="/">Back to Home</a>
-        """
+        booking = booking_repo.create_booking(
+            user_id=user_id,
+            property_id=property_id,
+            booking_start_date=check_in_date,
+            booking_end_date=check_out_date
+        )
+        
+        return redirect('/mybookings')
         
     except ValueError as e:
         return f"Invalid date format: {str(e)}", 400
