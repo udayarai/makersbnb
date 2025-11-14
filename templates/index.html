@@ -15,16 +15,27 @@
                 <div class="logo">MakersBnB</div>
             </a>
             <div class="header-actions">
+                {% if logged_in %}
                 <a href="/mybookings" class="link">
                     <div class="my-bookings-btn">My bookings</div>
                 </a>
+                <a href="/logout" class="link">
+                    <div class="login">Logout</div>
+                </a>
+                {% else %}
                 <a href="/login" class="link">
                     <div class="login">Login</div>
                 </a>
+                {% endif %}
             </div>
         </header>
 
         <section class="most-popular">
+            {% if logged_in %}
+            <div style="color: #666; font-size: 18px; margin: 20px 0 16px 0; padding-bottom: 10px; text-align: center;">
+                Welcome, {{ first_name }}!
+            </div>
+            {% endif %}
             <h2>Most Popular</h2>
                 <div class="gallery-grid">
                     {% for property in popular_properties %}

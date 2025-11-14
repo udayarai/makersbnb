@@ -11,12 +11,18 @@
                 <div class="logo">MakersBnB</div>
             </a>
             <div class="header-actions">
+                {% if logged_in %}
                 <a href="/mybookings" class="link">
                     <div class="my-bookings-btn">My bookings</div>
                 </a>
+                <a href="/logout" class="link">
+                    <div class="login">Logout</div>
+                </a>
+                {% else %}
                 <a href="/login" class="link">
                     <div class="login">Login</div>
                 </a>
+                {% endif %}
             </div>
         </header>
 
