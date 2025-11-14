@@ -170,4 +170,116 @@ body {
   font-size: 24px;
   color: #222;
 }
+
+/* ============================================
+   MOBILE RESPONSIVE STYLES
+   ============================================ */
+
+/* Tablet and below (768px) */
+@media screen and (max-width: 768px) {
+  /* Header adjustments */
+  .main-header {
+    padding: 15px 20px;
+    flex-wrap: wrap;
+  }
+
+  .logo {
+    font-size: 24px;
+  }
+
+  .header-actions {
+    gap: 8px;
+  }
+
+  .my-bookings-btn,
+  .login {
+    font-size: 14px;
+    padding: 6px 16px;
+  }
+
+  /* Section headings */
+  .most-popular h2,
+  .london-homes h2,
+  .manchester-homes h2 {
+    font-size: 20px;
+    margin: 15px 0 12px 12px;
+  }
+
+  .most-popular,
+  .london-homes,
+  .manchester-homes {
+    padding: 30px 12px 0 12px;
+  }
+
+  /* Gallery grid - 2 columns on tablet */
+  .gallery-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    padding: 12px;
+  }
+
+  .gallery-title {
+    font-size: 15px;
+  }
+
+  .gallery-desc {
+    font-size: 13px;
+  }
+}
+
+/* Mobile (480px and below) */
+@media screen and (max-width: 480px) {
+  body {
+    font-size: 16px;
+  }
+
+  /* Header - stack if needed */
+  .main-header {
+    padding: 12px 16px;
+  }
+
+  .logo {
+    font-size: 20px;
+  }
+
+  .header-actions {
+    gap: 6px;
+  }
+
+  .my-bookings-btn,
+  .login {
+    font-size: 13px;
+    padding: 6px 12px;
+  }
+
+  /* Gallery grid - single column on mobile */
+  .gallery-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+    padding: 8px;
+  }
+
+  /* Section headings */
+  .most-popular h2,
+  .london-homes h2,
+  .manchester-homes h2 {
+    font-size: 18px;
+    margin: 12px 0 10px 8px;
+  }
+
+  .most-popular,
+  .london-homes,
+  .manchester-homes {
+    padding: 20px 8px 0 8px;
+  }
+
+  .gallery-title {
+    font-size: 14px;
+    margin: 10px 0 4px 0;
+  }
+
+  .gallery-desc {
+    font-size: 12px;
+  }
+}
   
