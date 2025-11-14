@@ -1,5 +1,5 @@
 import os
-from flask import Flask, request, render_template, redirect, url_for, flash
+from flask import Flask, request, render_template, redirect, url_for, flash, session
 from lib.database_connection import get_flask_database_connection
 from lib.user_repository import UserRepository
 from lib.user import User
@@ -10,6 +10,7 @@ from lib.property_repo import *
 
 # Create a new Flask app
 app = Flask(__name__)
+app.secret_key = os.environ.get("SECRET_KEY", "super-secret-key")
 
 # == Your Routes Here ==
 
@@ -163,6 +164,10 @@ def create_user():
 # Shows a login page
 @app.route('/loginpage', methods=['GET'])
 def get_login_page():
+    # user_id = session.get('user_id')
+    # print(f"This is the user_id: {user_id}")
+    # username = session.get('username')
+    # print(username)
     return render_template('login.html')
 
 # POST /login
@@ -183,9 +188,30 @@ def login():
 
     user = repository.find_user_for_login(username, password)
     if user:
+        # Store user_id in session
+        session['user_id'] = user.user_id
+        session['username'] = user.username
         return redirect(f"/")
     else:
         return render_template('login.html', user=request.form, errors=["Invalid username or password"]), 401
+
+
+@app.route('/logout', methods=['GET'])
+def logout():
+    user_id = session.get('user_id')
+    username = session.get('username')
+    
+    # updates DB
+    if user_id:
+        connection = get_flask_database_connection(app)
+        repository = UserRepository(connection)
+        repository.logout(username)  
+
+    # Now clear the session
+    session.pop('user_id', None)
+    session.pop('username', None)
+    
+    return redirect(url_for('get_index'))
 
 if __name__ == '__main__':
     app.run(debug=True, port=int(os.environ.get('PORT', 5001)))
