@@ -27,7 +27,7 @@ def test_create_user(db_connection, page, test_web_address):
 
 def test_login_user(db_connection, page, test_web_address):
     db_connection.seed("seeds/web_data.sql")
-    page.goto(f"http://{test_web_address}/loginpage")
+    page.goto(f"http://{test_web_address}/login")
 
     page.fill("input[name='username']", "udayarai")
     page.fill("input[name='password']", "udayarai123")
