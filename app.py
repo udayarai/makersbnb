@@ -25,6 +25,17 @@ app.secret_key = os.environ.get("SECRET_KEY", "super-secret-key")
 def inject_now():
     return {'now': datetime.now}
 
+@app.context_processor
+def inject_user():
+    """Make user session data available in all templates"""
+    first_name = session.get('first_name')
+    return {
+        'logged_in': 'user_id' in session,
+        'user_id': session.get('user_id'),
+        'username': session.get('username'),
+        'first_name': first_name.capitalize() if first_name else None
+    }
+
 @app.route('/', methods=['GET'])
 def get_index():
     # Creating a DB connection
@@ -39,13 +50,14 @@ def get_index():
     popular_properties = repo.all_from_most_popular_to_least()
     london_properties = repo.get_by_location("London")
     manchester_properties = repo.get_by_location("Manchester")
+    
     # Passing into the template
     return render_template(
         'index.html',
         all_properties=all_properties,
         popular_properties=popular_properties,
         london_properties=london_properties,
-        manchester_properties = manchester_properties
+        manchester_properties=manchester_properties
     )
     
 
@@ -61,20 +73,28 @@ def property_page(id):
 
 @app.route('/mybookings', methods=['GET'])
 def my_bookings():
+    # Check if user is logged in
+    if 'user_id' not in session:
+        return redirect('/login')
+    
     connection = get_flask_database_connection(app)
     connection.connect()
 
     property_repo = PropertyRepo(connection)
-
     repo = BookingRepo(connection, property_repo)
-    logged_in_user_id = 1 # TODO: Get logged in user id from session
-
+    
+    # Get logged in user id from session
+    logged_in_user_id = session['user_id']
     my_bookings = repo.get_bookings_by_user_id(logged_in_user_id)
 
     return render_template('mybookings.html', my_bookings=my_bookings)
 
 @app.route('/booking/create', methods=['POST'])
 def create_booking():
+    # Check if user is logged in
+    if 'user_id' not in session:
+        return redirect('/login')
+    
     try:
         property_id = request.form.get('property_id')
         check_in_str = request.form.get('check_in_date')
@@ -97,15 +117,12 @@ def create_booking():
         if check_in_date < datetime.now().replace(hour=0, minute=0, second=0, microsecond=0):
             return "Check-in date cannot be in the past", 400
         
-        # Convert price fields to appropriate types
-        total_price_value = float(total_price) if total_price else 0
-        num_nights_value = int(num_nights) if num_nights else 0
-        
         # Create booking using repository
         connection = get_flask_database_connection(app)
         connection.connect()
 
-        user_id = 1  # TODO: Get logged in user id from session
+        # Get logged in user id from session
+        user_id = session['user_id']
 
         property_repo = PropertyRepo(connection)
         booking_repo = BookingRepo(connection, property_repo)
@@ -154,6 +171,12 @@ def create_user():
     try:
         user = User(None, first_name, last_name, email, username, password_hash, phone_number)
         user = repository.create(user)
+        
+        # Automatically log in the user after successful signup
+        session['user_id'] = user.user_id
+        session['username'] = user.username
+        session['first_name'] = user.first_name
+        
         return redirect(f"/")
     except Exception as e:
         # Handle database errors (e.g., duplicate username/email)
@@ -201,6 +224,7 @@ def login():
         # Store user_id in session
         session['user_id'] = user.user_id
         session['username'] = user.username
+        session['first_name'] = user.first_name
         return redirect(f"/")
     else:
         return render_template('login.html', user=request.form, errors=["Invalid username or password"]), 401
@@ -220,6 +244,7 @@ def logout():
     # Now clear the session
     session.pop('user_id', None)
     session.pop('username', None)
+    session.pop('first_name', None)
     
     return redirect(url_for('get_index'))
 
