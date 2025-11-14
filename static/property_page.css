@@ -282,20 +282,107 @@ body {
 
 /* Responsive Design */
 @media (max-width: 768px) {
+    /* Header adjustments */
+    .main-header {
+        padding: 15px 20px;
+    }
+
+    .logo {
+        font-size: 24px;
+    }
+
+    .my-bookings-btn,
+    .login {
+        font-size: 14px;
+        padding: 6px 16px;
+    }
+
+    /* Property container */
+    .property-container {
+        padding: 20px 16px;
+    }
+
+    .property-title {
+        font-size: 24px;
+    }
+
+    /* Images */
     .property-images {
         grid-template-columns: 1fr;
+        gap: 12px;
     }
     
     .main-image,
     .secondary-image {
-        height: 300px;
+        height: 250px;
     }
-    
+
+    /* Property details */
+    .property-details {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .property-info {
+        max-width: 100%;
+    }
+
+    /* Booking form */
     .date-inputs {
         grid-template-columns: 1fr;
     }
     
     #booking-form {
         padding: 16px;
+        position: static;
+        max-width: 100%;
+    }
+}
+
+@media (max-width: 480px) {
+    /* Header */
+    .main-header {
+        padding: 12px 16px;
+    }
+
+    .logo {
+        font-size: 20px;
+    }
+
+    .my-bookings-btn,
+    .login {
+        font-size: 13px;
+        padding: 6px 12px;
+    }
+
+    /* Property */
+    .property-container {
+        padding: 16px 12px;
+    }
+
+    .property-title {
+        font-size: 20px;
+    }
+
+    .property-location,
+    .property-type,
+    .property-rooms {
+        font-size: 13px;
+    }
+
+    /* Images */
+    .main-image,
+    .secondary-image {
+        height: 200px;
+    }
+
+    /* Booking form */
+    #booking-form {
+        padding: 12px;
+    }
+
+    .book-button {
+        padding: 12px;
+        font-size: 15px;
     }
 }
