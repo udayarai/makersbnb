@@ -7,9 +7,11 @@ from pydantic import ValidationError
 from lib.validator import UserValidator, LoginValidator
 from datetime import datetime
 from lib.property_repo import *
+from lib.booking_repo import *
 
 # Create a new Flask app
 app = Flask(__name__)
+
 
 # == Your Routes Here ==
 
@@ -17,6 +19,11 @@ app = Flask(__name__)
 # Returns the homepage
 # Try it:
 #   ; open http://localhost:5001/index
+
+@app.context_processor
+def inject_now():
+    return {'now': datetime.now}
+
 @app.route('/', methods=['GET'])
 def get_index():
     # Creating a DB connection
@@ -53,15 +60,17 @@ def property_page(id):
 
 @app.route('/mybookings', methods=['GET'])
 def my_bookings():
-    # connection = get_flask_database_connection(app)
-    # connection.connect()
+    connection = get_flask_database_connection(app)
+    connection.connect()
 
-    # repo = PropertyRepo(connection)
-    # logged_in_user_id = 1 # TODO: Get logged in user id from session
+    property_repo = PropertyRepo(connection)
 
-    # my_bookings = repo.get_bookings_by_user_id(logged_in_user_id)
+    repo = BookingRepo(connection, property_repo)
+    logged_in_user_id = 1 # TODO: Get logged in user id from session
 
-    return render_template('mybookings.html')
+    my_bookings = repo.get_bookings_by_user_id(logged_in_user_id)
+
+    return render_template('mybookings.html', my_bookings=my_bookings)
 
 """
 Expects: property_id, check_in_date, check_out_date, total_price, num_nights

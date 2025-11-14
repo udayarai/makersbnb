@@ -98,13 +98,22 @@ class BookingRepo:
                 created_at=row['created_at']
             )
 
-            #Attaching property info as an attribute to the booking
+            # Get photo URLs for this property
+            photo_query = """
+                SELECT url FROM Photos 
+                WHERE property_id = %s 
+                ORDER BY photo_id
+            """
+            photo_results = self._connection.execute(photo_query, (row['property_id'],))
+            photo_urls = [photo['url'] for photo in photo_results]
 
+            #Attaching property info as an attribute to the booking
             booking.property = {
                 'name': row['title'],
                 'description': row['description'],
                 'price': row['price'],
-                'is_booked': row['is_booked']
+                'is_booked': row['is_booked'],
+                'image_url': photo_urls
             }
 
             bookings.append(booking)

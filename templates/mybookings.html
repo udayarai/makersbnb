@@ -17,34 +17,45 @@
 
         <section class="my-bookings">
             <h2>My Bookings</h2>
+            
             <div class="upcoming-bookings">
                 <h3>Upcoming bookings</h3>
-                <div class="booking">
-                    <div class="booking-image">
-                        <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?ixlib=rb-1.2.1&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=870&q=80" alt="Cozy apartment">
+                {% set today = now() %}
+                {% for booking in my_bookings %}
+                    {% if booking.booking_start_date >= today.date() %}
+                    <div class="booking">
+                        <div class="booking-image">
+                            <img src="{{ booking.property['image_url'][0] }}" alt="{{ booking.property['name'] }}">
+                        </div>
+                        <div class="booking-details">
+                            <h3>{{ booking.property['name'] }}</h3>
+                            <p class="booking-dates">{{ booking.booking_start_date.strftime('%d %B %Y') }} - {{ booking.booking_end_date.strftime('%d %B %Y') }}</p>
+                            <p class="booking-price">£{{ booking.total_price}}0</p>
+                        </div>
                     </div>
-                    <div class="booking-details">
-                        <h3>Cozy apartment in London</h3>
-                        <p class="booking-dates">19 - 23 Jun 2025</p>
-                        <p class="booking-price">£1200</p>
-                    </div>
-                </div>
+                    {% endif %}
+                {% endfor %}
             </div>
 
             <div class="past-bookings">
                 <h3>Past bookings</h3>
-                <div class="booking">
-                    <div class="booking-image">
-                        <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?ixlib=rb-1.2.1&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=870&q=80" alt="Cozy apartment">
+                {% set today = now() %}
+                {% for booking in my_bookings %}
+                    {% if booking.booking_start_date < today.date() %}
+                    <div class="booking">
+                        <div class="booking-image">
+                            <img src="{{ booking.property['image_url'][0] }}" alt="{{ booking.property['name'] }}">
+                        </div>
+                        <div class="booking-details">
+                            <h3>{{ booking.property['name'] }}</h3>
+                            <p class="booking-dates">{{ booking.booking_start_date.strftime('%d %B %Y') }} - {{ booking.booking_end_date.strftime('%d %B %Y') }}</p>
+                            <p class="booking-price">£{{ booking.total_price}}0</p>
+                        </div>
                     </div>
-                    <div class="booking-details">
-                        <h3>Cozy apartment in Manchester</h3>
-                        <p class="booking-dates">19 - 23 Nov 2025</p>
-                        <p class="booking-price">£600</p>
-                    </div>
-                </div>
+                    {% endif %}
+                {% endfor %}
             </div>
-            </section>
+        </section>
 
     </body>
 </html>
