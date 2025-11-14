@@ -98,6 +98,9 @@ class BookingRepo:
                 created_at=row['created_at']
             )
 
+
+            #Attaching property info as an attribute to the booking
+
             # Get photo URLs for this property
             photo_query = """
                 SELECT url FROM Photos 
@@ -108,6 +111,7 @@ class BookingRepo:
             photo_urls = [photo['url'] for photo in photo_results]
 
             #Attaching property info as an attribute to the booking
+
             booking.property = {
                 'name': row['title'],
                 'description': row['description'],
